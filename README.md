@@ -22,13 +22,13 @@ from hasloss import HLinearLoss, HLogLoss, HQuadraticLoss
 
 For a prediction $\hat{y} \in [0,1]$ and a target $y \in \{0,1\}$, define:
 
-$$
+```math
 d = |\hat{y}-y|
-$$
+```
 
-$$
+```math
 D = 1+\max(\hat{y},y,1-\hat{y},1-y)
-$$
+```
 
 The shared normalization term $D$ makes the loss symmetric by providing equal error scaling to the positive and negative classes.
 
@@ -38,21 +38,21 @@ The package does not clip predictions or targets. Callers should use probabiliti
 
 The linear loss is defined as:
 
-$$
+```math
 \mathcal{L}_{\mathrm{linear}}(\hat{y},y)
 =
 \frac{|\hat{y}-y|}{D}
-$$
+```
 
 ### Quadratic loss
 
 The quadratic loss is defined as:
 
-$$
+```math
 \mathcal{L}_{\mathrm{quadratic}}(\hat{y},y)
 =
 \frac{|\hat{y}-y|^2}{D}
-$$
+```
 
 The quadratic error term gives larger corrective gradients for larger prediction errors.
 
@@ -62,33 +62,33 @@ Let $\epsilon$ be a small numerical-stability constant.
 
 The logarithmic loss is defined as:
 
-$$
+```math
 \mathcal{L}_{\mathrm{log}}(\hat{y},y)
 =
 \frac{-\log(1-|\hat{y}-y|+\epsilon)}{D}
-$$
+```
 
 ## Optional centrality normalization
 
 When `normalize=True`, every implemented loss additionally divides by the centrality normalization term:
 
-$$
+```math
 N_{\mathrm{central}}(\hat{y},y)
 =
 1+
 \left|\hat{y}-\frac{1}{2}\right|
 +
 \left|y-\frac{1}{2}\right|
-$$
+```
 
 Therefore, the unnormalized element-wise loss $\mathcal{L}$ becomes:
 
-$$
+```math
 \mathcal{L}_{\mathrm{normalized}}(\hat{y},y)
 =
 \frac{\mathcal{L}(\hat{y},y)}
 {N_{\mathrm{central}}(\hat{y},y)}
-$$
+```
 
 This normalization emphasizes samples near the decision boundary.
 
@@ -98,7 +98,7 @@ Both `reduction="mean"` and `reduction="sum"` are supported.
 
 For a batch of $N$ samples, the batch loss is calculated as:
 
-$$
+```math
 \mathcal{L}_{\mathrm{batch}}
 =
 \begin{cases}
@@ -112,7 +112,7 @@ $$
 \mathcal{L}(\hat{y}_i,y_i),
 & \text{if reduction = sum}
 \end{cases}
-$$
+```
 
 Invalid reduction names raise `ValueError`.
 
