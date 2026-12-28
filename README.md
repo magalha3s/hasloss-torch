@@ -2,13 +2,7 @@
 
 Based on the paper:
 
-**"HasLoss: a novel Hassanat distance-based loss functions for binary classification"**
-
-By Ahmad S. Tarawneh, published in *Frontiers in Artificial Intelligence* (2026).
-
-**Article:** https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1690830/full
-
-**DOI:** https://doi.org/10.3389/frai.2025.1690830
+**"HasLoss: a novel Hassanat distance-based loss functions for binary classification"** (https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1690830/full)
 
 ## Implemented losses
 
