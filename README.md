@@ -1,82 +1,116 @@
+
 # HasLoss PyTorch
-PyTorch implementations of Hassanat distance-based loss functions for binary
-classification.
-The losses are based on **"HasLoss: a novel Hassanat distance-based loss
-functions for binary classification"** by Ahmad S. Tarawneh, published in
-*Frontiers in Artificial Intelligence* (2026):
-- Article: <https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1690830/full>
-- DOI: <https://doi.org/10.3389/frai.2025.1690830>
-- Citation: Tarawneh, A. S. (2026). HasLoss: a novel Hassanat distance-based loss
-  functions for binary classification. *Frontiers in Artificial Intelligence*, 8,
-  1690830. <https://doi.org/10.3389/frai.2025.1690830>
+
+PyTorch implementations of Hassanat distance-based loss functions for binary classification.
+
+The losses are based on the paper:
+
+**"HasLoss: a novel Hassanat distance-based loss functions for binary classification"**
+
+By Ahmad S. Tarawneh, published in *Frontiers in Artificial Intelligence* (2026).
+
+**Article:** https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1690830/full
+
+**DOI:** https://doi.org/10.3389/frai.2025.1690830
+
 ## Implemented losses
-The package exports three symmetric Hassanat variants:
+
+The package exports three symmetric Hassanat loss variants:
+
 ```python
 from hasloss import HLinearLoss, HLogLoss, HQuadraticLoss
 ```
-For a prediction $\hat y \in [0,1]$ and a target $y \in \{0,1\}$, let
+
+For a prediction $\hat{y} \in [0,1]$ and a target $y \in \{0,1\}$, define:
+
 $$
-d = |\hat y-y|,
-\qquad
-D = 1+\max(\hat y,y,1-\hat y,1-y).
+d = |\hat{y}-y|
 $$
-The shared normalization term $D$ makes the loss symmetric by giving equal
-error scaling to the positive and negative classes. The package does not clip
-predictions or targets; callers should use probabilities or values in the
-$[0,1]$ range and should apply `sigmoid` to logits before passing predictions.
+
+$$
+D = 1+\max(\hat{y},y,1-\hat{y},1-y)
+$$
+
+The shared normalization term $D$ makes the loss symmetric by providing equal error scaling to the positive and negative classes.
+
+The package does not clip predictions or targets. Callers should use probabilities or values in the $[0,1]$ range and apply `sigmoid` to logits before passing predictions.
+
 ### Linear loss
+
 $$
-\mathcal L_{\mathrm{linear}}(\hat y,y)
-= \frac{|\hat y-y|}{D}.
+\mathcal{L}_{\mathrm{linear}}(\hat{y},y)
+=
+\frac{|\hat{y}-y|}{D}
 $$
 
 ### Quadratic loss
+
 $$
-\mathcal L_{\mathrm{quadratic}}(\hat y,y)
-= \frac{|\hat y-y|^2}{D}.
+\mathcal{L}_{\mathrm{quadratic}}(\hat{y},y)
+=
+\frac{|\hat{y}-y|^2}{D}
 $$
-The quadratic error term gives larger corrective gradients for larger
-prediction errors.
+
+The quadratic error term gives larger corrective gradients for larger prediction errors.
 
 ### Logarithmic loss
+
 Let $\epsilon$ be a small numerical-stability constant:
+
 $$
-\mathcal L_{\mathrm{log}}(\hat y,y)
+\mathcal{L}_{\mathrm{log}}(\hat{y},y)
 =
-\frac{-\log\left(1-|\hat y-y|+\epsilon\right)}{D}.
+\frac{-\log(1-|\hat{y}-y|+\epsilon)}{D}
 $$
 
 ## Optional centrality normalization
-When `normalize=True`, every implemented loss additionally divides by
+
+When `normalize=True`, every implemented loss additionally divides by:
+
 $$
-N_{\mathrm{central}}(\hat y,y)
-= 1+\left|\hat y-\tfrac12\right|
-  +\left|y-\tfrac12\right|.
-$$
-Therefore, the unnormalized element-wise loss $\mathcal L$ becomes
-$$
-\mathcal L_{\mathrm{normalized}}(\hat y,y)
+N_{\mathrm{central}}(\hat{y},y)
 =
-\frac{\mathcal L(\hat y,y)}
-{N_{\mathrm{central}}(\hat y,y)}.
+1+
+\left|\hat{y}-\frac{1}{2}\right|
++
+\left|y-\frac{1}{2}\right|
 $$
+
+Therefore, the unnormalized element-wise loss $\mathcal{L}$ becomes:
+
+$$
+\mathcal{L}_{\mathrm{normalized}}(\hat{y},y)
+=
+\frac{\mathcal{L}(\hat{y},y)}
+{N_{\mathrm{central}}(\hat{y},y)}
+$$
+
 This normalization emphasizes samples near the decision boundary.
+
 ## Reduction
+
 Both `reduction="mean"` and `reduction="sum"` are supported.
+
 $$
-\mathcal L_{\mathrm{batch}}
+\mathcal{L}_{\mathrm{batch}}
 =
 \begin{cases}
-\frac{1}{N}\displaystyle\sum_{i=1}^{N}
-\mathcal L(\hat y_i,y_i),
-& \text{reduction = mean},\\[6pt]
-\displaystyle\sum_{i=1}^{N}
-\mathcal L(\hat y_i,y_i),
-& \text{reduction = sum}.
+\displaystyle
+\frac{1}{N}\sum_{i=1}^{N}
+\mathcal{L}(\hat{y}_i,y_i),
+& \text{reduction = mean}
+\\[10pt]
+\displaystyle
+\sum_{i=1}^{N}
+\mathcal{L}(\hat{y}_i,y_i),
+& \text{reduction = sum}
 \end{cases}
 $$
-Invalid reduction names raise `ValueError`. Passing a non-boolean `normalize`
-value raises `TypeError`.
+
+Invalid reduction names raise `ValueError`.
+
+Passing a non-boolean `normalize` value raises `TypeError`.
 
 ## License
-MIT. See [LICENSE](LICENSE).
+
+MIT License. See [LICENSE](LICENSE).
