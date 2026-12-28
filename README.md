@@ -20,7 +20,7 @@ The package exports three symmetric Hassanat loss variants:
 from hasloss import HLinearLoss, HLogLoss, HQuadraticLoss
 ```
 
-For a prediction $\hat{y} \in [0,1]$ and a target $y \in \{0,1\}$, define:
+For a prediction $\hat{y}$ between 0 and 1 and a binary target $y$, define:
 
 ```math
 d = |\hat{y}-y|
