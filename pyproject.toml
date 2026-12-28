@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hasloss-torch"
+version = "0.1"
+authors = [
+  { name="Miguel de Magalhães", email="miguel.magalhaes@lps.ufrj.br" },
+]
+description = "Implementation of HasLosses in PyTorch"
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python",
+    "Operating System :: Linux",
+]
+license = "MIT"
+license-files = ["LICENSE*"]
+
+[project.urls]
+Homepage = "https://github.com/magalha3s/hasloss-torch"
