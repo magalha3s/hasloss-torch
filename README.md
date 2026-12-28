@@ -1,4 +1,3 @@
-
 # HasLoss PyTorch
 
 PyTorch implementations of Hassanat distance-based loss functions for binary classification.
@@ -37,6 +36,8 @@ The package does not clip predictions or targets. Callers should use probabiliti
 
 ### Linear loss
 
+The linear loss is defined as:
+
 $$
 \mathcal{L}_{\mathrm{linear}}(\hat{y},y)
 =
@@ -44,6 +45,8 @@ $$
 $$
 
 ### Quadratic loss
+
+The quadratic loss is defined as:
 
 $$
 \mathcal{L}_{\mathrm{quadratic}}(\hat{y},y)
@@ -55,7 +58,9 @@ The quadratic error term gives larger corrective gradients for larger prediction
 
 ### Logarithmic loss
 
-Let $\epsilon$ be a small numerical-stability constant:
+Let $\epsilon$ be a small numerical-stability constant.
+
+The logarithmic loss is defined as:
 
 $$
 \mathcal{L}_{\mathrm{log}}(\hat{y},y)
@@ -65,7 +70,7 @@ $$
 
 ## Optional centrality normalization
 
-When `normalize=True`, every implemented loss additionally divides by:
+When `normalize=True`, every implemented loss additionally divides by the centrality normalization term:
 
 $$
 N_{\mathrm{central}}(\hat{y},y)
@@ -91,6 +96,8 @@ This normalization emphasizes samples near the decision boundary.
 
 Both `reduction="mean"` and `reduction="sum"` are supported.
 
+For a batch of $N$ samples, the batch loss is calculated as:
+
 $$
 \mathcal{L}_{\mathrm{batch}}
 =
@@ -98,12 +105,12 @@ $$
 \displaystyle
 \frac{1}{N}\sum_{i=1}^{N}
 \mathcal{L}(\hat{y}_i,y_i),
-& \text{reduction = mean}
+& \text{if reduction = mean}
 \\[10pt]
 \displaystyle
 \sum_{i=1}^{N}
 \mathcal{L}(\hat{y}_i,y_i),
-& \text{reduction = sum}
+& \text{if reduction = sum}
 \end{cases}
 $$
 
