@@ -1,8 +1,6 @@
 # HasLoss PyTorch
 
-PyTorch implementations of Hassanat distance-based loss functions for binary classification.
-
-The losses are based on the paper:
+Based on the paper:
 
 **"HasLoss: a novel Hassanat distance-based loss functions for binary classification"**
 
